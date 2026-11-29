@@ -5,7 +5,7 @@ dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories { google(); mavenCentral() }
 }
-rootProject.name = "SyaffAI"
+rootProject.name = "SyaffGhost"
 include(":app")
 EOF
 cat > build.gradle.kts <<'EOF'
@@ -26,7 +26,12 @@ android {
     defaultConfig { applicationId = "com.syaff.ghost"; minSdk = 26; targetSdk = 35; versionCode = 1; versionName = "2.0.0" }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
     kotlinOptions { jvmTarget = "17" }
-    buildTypes { release { minifyEnabled = false; signingConfig = signingConfigs.getByName("debug") } }
+    buildTypes {
+        getByName("release") {
+            isMinifyEnabled = false
+            signingConfig = signingConfigs.getByName("debug")
+        }
+    }
 }
 dependencies {}
 EOF
@@ -37,13 +42,13 @@ cat > app/src/main/AndroidManifest.xml <<'EOF'
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-    <application android:label="SYAFF AI" android:icon="@android:drawable/sym_def_app_icon" android:theme="@style/AppTheme">
+    <application android:label="SyaffGhost" android:icon="@android:drawable/sym_def_app_icon" android:theme="@style/AppTheme">
         <activity android:name=".MainActivity" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <service android:name=".ReaderService" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE" android:exported="true" android:label="SYAFF AI">
+        <service android:name=".ReaderService" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE" android:exported="true" android:label="SyaffGhost">
             <intent-filter><action android:name="android.accessibilityservice.AccessibilityService" /></intent-filter>
             <meta-data android:name="android.accessibilityservice" android:resource="@xml/service_config" />
         </service>
@@ -109,7 +114,7 @@ class MainActivity : Activity() {
             setBackgroundColor(Color.rgb(16,17,20))
             setPadding(dp(20), dp(40), dp(20), dp(20)) 
         }
-        root.addView(tv("SYAFF AI", 26f, Color.rgb(245,245,248), true))
+        root.addView(tv("SyaffGhost", 26f, Color.rgb(245,245,248), true))
         status = tv("", 13f, Color.rgb(171,173,183), false).apply { setPadding(0, dp(4), 0, dp(16)) }
         root.addView(status)
         
